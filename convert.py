@@ -51,22 +51,25 @@ def to_md(d, tweet, ic):
     if result:
         is_rt = True
     if tweet.get('entities'):
+        ent = tweet['entities']
         # check mentions
-        if tweet['entities'].get('user_mentions'):
-            for um in tweet['entities']['user_mentions']:
+        if ent.get('user_mentions'):
+            for um in ent['user_mentions']:
                 text = text.replace(um['screen_name'], '[' + um['screen_name'] + '](https://twitter.com/' + um['screen_name'] + ')')
         # check urls
-        if tweet['entities'].get('urls'):
-            for u in tweet['entities']['urls']:
+        if ent.get('urls'):
+            for u in ent['urls']:
                 text = text.replace(u['url'], '[' + u['display_url'] + '](' + u['expanded_url'] + ')')
         # check hashtags
-        if tweet['entities'].get('hashtags'):
-            for h in tweet['entities']['hashtags']:
+        if ent.get('hashtags'):
+            for h in ent['hashtags']:
                 text = text.replace('#' + h['text'], '[#' + h['text'] + '](https://twitter.com/hashtag/' + h['text'] + ')')
-        # check media
-        if tweet.get('extended_entities') and tweet['extended_entities'].get('media'):
+    # check media
+    if tweet.get('extended_entities'):
+        ent = tweet['extended_entities']
+        if ent.get('media'):
             img_text = ''
-            for m in tweet['extended_entities']['media']:
+            for m in ent['media']:
                 text = text.replace(m['url'], '')
                 if is_rt:
                     img_text = img_text + '[![image ' + str(ic) + '](' + m['media_url_https'] + ')](' + m['expanded_url'] + ')'
